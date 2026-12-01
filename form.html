@@ -11,7 +11,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Noto+Sans+Display:ital,wght@0,100..900;1,100..900&family=Noto+Sans+TC:wght@100..900&family=SN+Pro:ital,wght@0,200..900;1,200..900&display=swap"
     rel="stylesheet">
-  <meta name="description" content="Rating your product form about ">
+  <meta name="description" content="This is a review form for the recently purchased products. Here, you can rate your experience from when you acquired the product until today. This will help us know what we can improve in the future and if there are any faults/issues.">
   <meta name="author" content="Luciano Seguel">
 
   <script src="scripts/form.js" defer></script>
@@ -31,41 +31,41 @@
     </section>
     <section>
       <form action="review.html" method="get" class="form_review">
-        <label for="product">Select your product</label>
+        <label for="product">Select your product*</label>
         <select name="product" id="product" required>
           <option value="">*Select a product*</option>
         </select>
 
         <br>
         <div id="rating_container">
-          <label for="rating_1">Overall Rating</label><br>
+          <label for="rating_1">Overall Rating*</label><br>
           <div>
             <div class="star-rating">
-              <input type="radio" name="stars" id="star-a" value="5" />
+              <input type="radio" name="stars" id="star-a" value="5" required />
               <label for="star-a"></label>
 
-              <input type="radio" name="stars" id="star-b" value="4" />
+              <input type="radio" name="stars" id="star-b" value="4" required/>
               <label for="star-b"></label>
 
-              <input type="radio" name="stars" id="star-c" value="3" />
+              <input type="radio" name="stars" id="star-c" value="3" required />
               <label for="star-c"></label>
 
-              <input type="radio" name="stars" id="star-d" value="2" />
+              <input type="radio" name="stars" id="star-d" value="2" required />
               <label for="star-d"></label>
 
-              <input type="radio" name="stars" id="star-e" value="1" />
+              <input type="radio" name="stars" id="star-e" value="1" required/>
               <label for="star-e"></label>
             </div>
           </div>
         </div>
         <br>
         <label for="date">Date of installation</label>
-        <input type="date" name="date" id="date">
+        <input type="date" name="date" id="date" required>
         <br>
         <label for="feature_durability" id="features">What features did you find useful in the product? <b>(Check all
             that apply)</b>
         </label>
-        <div id="features_container">
+        <div id="features_container" aria-required="true">
           <input type="checkbox" name="features" value="Durability" id="feature_durability" class="features_box">
           <label for="feature_durability" class="features_options">Durability</label>
           <input type="checkbox" name="features" value="Easy of use" id="feature_easy_use" class="features_box">
@@ -81,7 +81,7 @@
         <br>
         <label for="name">Your Name </label>
         <input type="text" name="name" id="name" placeholder="John Doe">
-        <button type="submit" class="star-rating button">Submit</button>
+        <button type="submit" class="star-rating button" id="submit-button-counter">Submit</button>
       </form>
     </section>
   </main>

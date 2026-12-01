@@ -39,3 +39,15 @@ for (let i = 0; i < products.length; i++) {
   product_selector.appendChild(element)
 
 }
+
+
+function counter_review (){
+  let submit_button = document.getElementById("submit-button-counter")
+  
+  submit_button.addEventListener('click', function() {
+    
+
+  })
+    
+
+}

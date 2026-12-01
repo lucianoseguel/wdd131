@@ -49,7 +49,7 @@ main {
     margin: auto;
     padding: 2em;
     background-color: var(--color1);
-
+    border-radius: 10px;
 }
 
 #features_container {
@@ -64,6 +64,10 @@ main {
 label {
     color: var(--fontcolor);
     font-size: 1.2
+}
+
+input , select, textarea{
+padding: 5px;
 }
 
 .features_box {
