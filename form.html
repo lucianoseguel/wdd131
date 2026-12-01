@@ -32,7 +32,10 @@
     <section>
       <form action="review.html" method="get" class="form_review">
         <label for="product">Select your product</label>
-        <select name="product" id="product" required></select>
+        <select name="product" id="product" required>
+          <option value="">*Select a product*</option>
+        </select>
+
         <br>
         <div id="rating_container">
           <label for="rating_1">Overall Rating</label><br>
@@ -73,12 +76,12 @@
           <label for="feature_design" class="features_options">Design</label>
         </div>
         <br>
-        <label for="write_review">Write a Review </label>
-        <textarea name="write_review" id="write_review" rows="5" required></textarea>
+        <label for="write_review"> How was your experience? </label>
+        <textarea name="write_review" id="write_review" rows="5" required placeholder="It was..."></textarea>
         <br>
         <label for="name">Your Name </label>
-        <input type="text" name="name" id="name">
-        <button type="submit">Submit</button>
+        <input type="text" name="name" id="name" placeholder="John Doe">
+        <button type="submit" class="star-rating button">Submit</button>
       </form>
     </section>
   </main>

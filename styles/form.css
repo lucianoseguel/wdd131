@@ -47,14 +47,16 @@ main {
     flex-direction: column;
     max-width: 20vw;
     margin: auto;
-    padding: 1em;
+    padding: 2em;
     background-color: var(--color1);
 
 }
 
 #features_container {
     display: grid;
-    grid-template-columns: auto auto;
+    grid-template-columns: 1fr 1fr;
+    max-width: min-content;
+    margin: 1em 0;
 
 
 }
@@ -137,4 +139,25 @@ header h1 {
         font-size: 36px;
         line-height: 21px;
     }
+}
+
+
+/* Submit button */
+button[type="submit"] {
+    background-color: var(--alternative1);
+    color: var(--fontcolor);
+justify-content: center;    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+
+
+
+@media (max-width: 600px) {
+    .form_review{
+    max-width: 80vw;
+    }
+
 }
