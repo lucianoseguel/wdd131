@@ -32,10 +32,10 @@ const products = [
 let product_selector = document.getElementById("product")
 
 
-for (let i = 0; i < products.length; i++){
-    
-    let element = document.createElement("option")
-    element.textContent = products[i].name.toUpperCase()
-    product_selector.appendChild(element)
-    
+for (let i = 0; i < products.length; i++) {
+
+  let element = document.createElement("option")
+  element.textContent = products[i].name.toUpperCase()
+  product_selector.appendChild(element)
+
 }

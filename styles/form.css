@@ -1,24 +1,24 @@
-
-:root{
-    --Mainfont--:  "Noto Sans TC", sans-serif;
+:root {
+    --Mainfont--: "Noto Sans TC", sans-serif;
     --color1: #780000ff;
---color2: #c1121fff;
---fontcolor: #fdf0d5ff;
---alternative1: #003049ff;
---alternative2: #669bbcff;
+    --color2: #c1121fff;
+    --fontcolor: #fdf0d5ff;
+    --alternative1: #003049ff;
+    --alternative2: #669bbcff;
 }
 
-*{
+* {
     font-family: var(--Mainfont--);
 }
 
-html, body{
+html,
+body {
     padding: 0;
     margin: 0;
     max-width: 100vw;
 }
 
-main{
+main {
     justify-content: space-evenly;
     max-width: 100%;
     display: flex;
@@ -26,27 +26,49 @@ main{
     margin: auto;
 }
 
-.form_review{
-    display: flex;
-    flex-direction: column;
-    max-width: 80vw;
-    margin: auto;
-    padding: 1em;
+/**-----------------------------------------------------------------------------------------------------------------------
+ *   *                                                 Product review hero
+ *-----------------------------------------------------------------------------------------------------------------------**/
+
+
+#product-review-hero {
+    display: block;
+    justify-items: center;
 
 }
 
-#features_container{
+
+/**-----------------------------------------------------------------------------------------------------------------------
+ *     *                                               FORM STYLE
+ *-----------------------------------------------------------------------------------------------------------------------**/
+
+.form_review {
+    display: flex;
+    flex-direction: column;
+    max-width: 20vw;
+    margin: auto;
+    padding: 1em;
+    background-color: var(--color1);
+
+}
+
+#features_container {
     display: grid;
     grid-template-columns: auto auto;
 
-    
+
 }
 
-.features_box{
+label {
+    color: var(--fontcolor);
+    font-size: 1.2
+}
+
+.features_box {
     justify-items: end;
 }
 
-header h1{
+header h1 {
     display: flex;
     width: 100%;
     color: var(--fontcolor);
@@ -63,51 +85,56 @@ header h1{
 
 /* use reverse flexbox to take advantage of flex-direction: reverse */
 .star-rating {
-  display: flex;
-  align-items: center;
-  width: 160px;
-  flex-direction: row-reverse;
-  justify-content: space-between;
-  margin: 40px auto;
-  position: relative;
+    display: flex;
+    align-items: center;
+    width: 160px;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    margin: 40px auto;
+    position: relative;
 }
+
 /* hide the inputs */
 .star-rating input {
-  display: none;
+    display: none;
 }
+
 /* set properties of all labels */
-.star-rating > label {
-  width: 30px;
-  height: 30px;
-  font-family: Arial;
-  font-size: 30px;
-  transition: 0.2s ease;
-  color: orange;
+.star-rating>label {
+    width: 30px;
+    height: 30px;
+    font-family: Arial;
+    font-size: 30px;
+    transition: 0.2s ease;
+    color: orange;
 }
+
 /* give label a hover state */
 .star-rating label:hover {
-  color: #ff69b4;
-  transition: 0.2s ease;
+    color: #ff69b4;
+    transition: 0.2s ease;
 }
+
 .star-rating label:active::before {
-  transform:scale(1.1);
+    transform: scale(1.1);
 }
 
 /* set shape of unselected label */
 .star-rating label::before {
-  content: '\2606';
-  position: absolute;
-  top: 0px;
-  line-height: 26px;
+    content: '\2606';
+    position: absolute;
+    top: 0px;
+    line-height: 26px;
 }
+
 /* set full star shape for checked label and those that come after it */
-.star-rating input:checked ~ label:before {
-  content:'\2605';
+.star-rating input:checked~label:before {
+    content: '\2605';
 }
 
 @-moz-document url-prefix() {
-  .star-rating input:checked ~ label:before {
-  font-size: 36px;
-  line-height: 21px;
-  }
-}  
+    .star-rating input:checked~label:before {
+        font-size: 36px;
+        line-height: 21px;
+    }
+}
