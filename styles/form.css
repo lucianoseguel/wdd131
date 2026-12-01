@@ -1,5 +1,5 @@
 :root {
-    --Mainfont--: "Noto Sans TC", sans-serif;
+    --mainfont--: "Noto Sans TC", sans-serif;
     --color1: #780000ff;
     --color2: #c1121fff;
     --fontcolor: #fdf0d5ff;
@@ -8,7 +8,7 @@
 }
 
 * {
-    font-family: var(--Mainfont--);
+    font-family: var(--mainfont--);
 }
 
 html,
@@ -80,7 +80,7 @@ header h1 {
     color: var(--fontcolor);
     margin: auto;
     justify-content: center;
-    font-family: var(--Mainfont--);
+    font-family: var(--mainfont--);
     background-color: var(--color1);
 }
 
