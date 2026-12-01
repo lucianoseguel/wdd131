@@ -41,13 +41,25 @@ for (let i = 0; i < products.length; i++) {
 }
 
 
-function counter_review (){
-  let submit_button = document.getElementById("submit-button-counter")
-  
-  submit_button.addEventListener('click', function() {
-    
 
-  })
+
+
+
+function add_review (){
+    let submit_button = document.getElementById("submit-button-counter")
     
+    let reviews = Number(window.localStorage.getItem("reviews")) || 0;
+
+
+    submit_button.addEventListener('click', function() {
+    reviews++
+    window.localStorage.setItem("reviews", reviews);
+
+    
+    })
+
 
 }
+
+
+add_review()
