@@ -63,7 +63,6 @@ main {
 
 label {
     color: var(--fontcolor);
-    font-size: 1.2
 }
 
 input , select, textarea{
