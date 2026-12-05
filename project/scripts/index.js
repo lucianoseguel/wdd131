@@ -107,21 +107,31 @@ let products = {
 };
 
 
+let cart = []
+
 
 //------------------------- MENU RESPONSIVE
 
-function togglemenu (){
+function togglemenu() {
+
+    let hammenu = document.querySelector(".hammenu").addEventListener("click", () =>{
   let header = document.querySelector("header")
+
 
   let navitems = document.querySelectorAll(".navitem")
   header.classList.toggle("header_toggle")
   navitems.forEach(item => {
-                item.classList.toggle("navitem_active");
-            });
+    item.classList.toggle("navitem_active");
+  });
 
 
   console.log("deployed")
+
+    })
+
+
 }
+
 
 
 //------------------------- Card container creation
@@ -129,15 +139,17 @@ function togglemenu (){
 const card_container = document.querySelector(".promos-section")
 
 
-function displayCard (array, container){
-  
+function displayCard(array, container) {
+
 
   let counter = 0
-  for (product in array){
-    if (counter < 4 ){
-  
-     let product_id = array[product]
+  for (product in array) {
+    if (counter < 4) {
+
+      let product_id = array[product]
+      //console.log("ID: "+ product)
       let card = document.createElement("div")
+      card.classList = "card_container"
       let img = document.createElement("img")
       let link = document.createElement("a")
       link.href = "menu.html"
@@ -145,21 +157,46 @@ function displayCard (array, container){
       img.alt = product_id.name
       img.loading = "lazy"
 
+
       let product_name = document.createElement("h3")
       product_name.textContent = product_id.name
       let price = document.createElement("p")
       price.textContent = `$ ${product_id.price}`
-      
 
-      card.appendChild(img)
+      let button_to_cart = document.createElement("button")
+      button_to_cart.textContent = "+"
+
+      /**----------------------
+       *    Add to cart button 
+       *------------------------**/
+      button_to_cart.classList = "button_add_cart"
+      button_to_cart.addEventListener("click", () => {
+
+        cart.push(product)
+
+        localStorage.setItem("cart_list", JSON.stringify(cart))
+
+      })
+
+
+
+
+
+
+
+      //card.appendChild(img)
+      card.appendChild(link)
       card.appendChild(product_name)
       card.appendChild(price)
-      link.appendChild(card)
-      container.appendChild(link)
-     
-      
+      card.appendChild(button_to_cart)
+      link.appendChild(img)
+
+
+      container.appendChild(card)
+
+
       counter++
-      console.log(card)
+      //  console.log(card)
 
     }
 
@@ -168,4 +205,20 @@ function displayCard (array, container){
 }
 
 
+function getCart_items() {
+
+  let cart_items = JSON.parse(localStorage.getItem("cart_list")) || []
+
+  cart = cart_items
+
+
+}
+
+
+
+
+
+
 displayCard(products, card_container) // Execeute the function for create cards
+getCart_items()
+togglemenu()

@@ -1,0 +1,146 @@
+/***** RESPONSIVE HEADER *****/
+
+@media (max-width: 768px) {
+
+    header {
+        height: 10vh;
+    }
+
+    nav {
+        justify-items: center;
+        height: 100%;
+    }
+
+    .header_toggle {
+        height: 100%;
+    }
+
+    nav ul {
+        padding: 0.5em;
+        padding-top: 1rem;
+        display: grid;
+        grid-template-rows: 1fr 1fr 1fr 1fr;
+        grid-template-columns: 1fr 20%;
+        list-style-type: none;
+        margin: auto;
+
+    }
+
+    .hammenu {
+        display: flex;
+        margin: auto;
+        color: white;
+        font-size: xx-large;
+
+
+    }
+
+    .hammenu:hover {
+        cursor: pointer;
+    }
+
+
+
+    .navitem {
+        grid-column-start: 1;
+        grid-column-end: 3;
+        display: none;
+
+    }
+
+    .navitem_active {
+        display: flex;
+    }
+
+
+
+    .navlogo {
+        max-width: 50px;
+        padding: 5px;
+        border-radius: 50%;
+
+
+
+    }
+
+    nav ul li:nth-child(1) {
+        display: flex;
+    }
+
+    .navitem:hover {
+        cursor: pointer;
+        background-color: var(--hovereffect--);
+        transition: all 0.2s ease-in;
+
+
+
+    }
+
+
+    /***** END RESPONSIVE HEADER *****/
+
+
+    /**--------------------------------------------
+ *               Hero section
+ *---------------------------------------------**/
+
+
+    .herosection img {
+        margin: auto;
+        max-width: 70vw;
+    }
+
+
+
+    /**--------------------------------------------
+ *               purpose container
+ *---------------------------------------------**/
+    .purpose-container p {
+        max-width: 90vw;
+        padding: 2rem;
+        text-align: left;
+    }
+
+    .process-container {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        justify-items: center;
+        max-width: 50vw;
+        margin: auto;
+        overflow: hidden;
+
+    }
+
+    /**--------------------------------------------
+ *               promos section
+ *---------------------------------------------**/
+
+
+
+    .promos-section {
+        display: flex;
+        flex-direction: column;
+        margin: auto;
+        overflow: hidden;
+        align-items: center;
+    }
+
+
+    .promos-section div {
+
+        width: 70vw;
+
+
+    }
+
+    .promos-section div img {
+        width: 100%;
+
+        height: 30vh;
+        object-fit: cover;
+
+    }
+
+
+}
