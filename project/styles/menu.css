@@ -1,0 +1,103 @@
+
+#price-filter {
+
+    display: flex;
+    flex-direction: row;
+justify-content: center;
+gap: 2em;
+
+
+}
+#price-filter button{
+    display: flex;
+    background-color: var(--medium-jungle);
+    font-size: x-large;
+    padding: 15px;
+    border: 0;
+    border-radius: 20px;
+    color: var(--frozen-water);
+    cursor: pointer;
+
+}
+
+#price-filter button:hover{
+background-color: var(--hovereffect--);
+color: white;
+
+}
+
+#menu-section{
+    display: flex;
+    flex-direction: column;
+max-width: 80vw;
+justify-content: center;
+justify-self: center;
+align-content: center;
+gap: 2em;
+margin: 3em 0;
+
+}
+
+.product-card{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr 1fr ;
+    margin: auto;
+    background-color: var(--medium-jungle);
+    justify-items: center;
+    align-items: center;
+    border-radius: 30px;
+
+}
+
+.product-card  h3{
+font-size: 200%;
+margin: 0;
+color: var(--frozen-water);
+}
+
+.product-card p{
+color: var(--frozen-water);
+font-size: larger;
+margin: 0;
+}
+
+.product-card p:nth-of-type(2){
+
+    font-size: 180%;
+    margin: 0;
+}
+
+
+.product-card img{
+width: 450px;
+height: 450px;
+grid-row-start:1 ;
+grid-row-end: 5;
+object-fit: cover;
+}
+
+
+
+.product-card button{
+    display: flex;
+font-size: xx-large;
+justify-content: center;
+text-align: center;
+width: auto;
+padding: 0 30px;
+height: min-content;
+border: 0;
+color: white;
+border-radius: 20px;
+background-color: var(--mauve-shadow);
+cursor: pointer;
+transition: all 0.2s ease;
+}
+
+.product-card button:hover{
+
+background-color: var(--hovereffect--);
+scale: 1.1;
+}
+
