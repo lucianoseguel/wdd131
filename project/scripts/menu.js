@@ -1,3 +1,4 @@
+
 const products = {
     "P001": {
         name: "Large Mediterranean Salad",
@@ -226,8 +227,8 @@ function list_creator(products, container) {
         let image = document.createElement("img")
 
         image.src = product[1].imagePath
-
         image.alt = product[1].name
+        image.loading ="lazy"
 
         let name = document.createElement("h3")
         name.textContent = product[1].name

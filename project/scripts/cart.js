@@ -109,6 +109,7 @@ const products = {
 
 let cart = []
 let cart_amount = null
+let final_price = 0
 
 
 
@@ -239,13 +240,14 @@ function new_cart_formater(cart_items){
 function ticket_creator(new_final_cart){
 
 let ticket_container = document.getElementById("cart-items-container")
-let final_price = 0
+
  // [NAME, PRICE, IMAGE, QUANTITY]
     new_final_cart.forEach(item =>{
         ticket_container.innerHTML +=`
         <div class="ticket-item-container">
-         <img src="${item[2]}" alt="${item[0]}" class="ticket-image">
+         <img src="${item[2]}" alt="${item[0]}" class="ticket-image" loading="lazy">
          <div>
+          <p>Name: ${item[0]}</p>
          <p>Price unit: ${item[1]}</p>
          <p>Quantity: ${item[3]}</p>
          <p>Subtotal price: ${item[1] * item[3]}    </p>
@@ -277,6 +279,55 @@ let final_price = 0
 
 }
 
+
+/**------------------------------------------------------------------------------------------------
+ *                                         SUBMIT BUTTON
+ *------------------------------------------------------------------------------------------------**/
+
+
+
+
+function submit_checker() {
+
+let sumbit_button = document.getElementById("submit-button")
+
+sumbit_button.addEventListener("click", function () {
+
+
+         let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let phone = document.getElementById("phone").value;
+    let address = document.getElementById("address").value;
+    let city = document.getElementById("city").value;
+    //let zip_code = document.getElementById("zip-code").value;
+    //let country = document.getElementById("country").value;
+    let payment_method = document.getElementById("payment").value;
+    let total_price = final_price
+    
+        const message = `
+           <h2>Order Details</h2>
+            <p>Name: ${name}</p>
+            <p>Email: ${email}</p>
+            <p>Phone: ${phone}</p>
+            <p>Address: ${address}</p>
+            <p>City: ${city} </p>
+            <p>Payment Method: ${payment_method}</p>
+            <p>Total Price: ${total_price} </p>
+            <h3> Thanks for buy    </h3>
+
+
+        ` 
+
+
+    window.localStorage.setItem("review", JSON.stringify(message))
+        
+        
+    })
+
+}
+
+
+
 /**-----------------------------------------------------------------------------------------------------------------------
  *                                                    EXECUTION
  *-----------------------------------------------------------------------------------------------------------------------**/
@@ -285,3 +336,4 @@ getCart_items()
 togglemenu()
 cart_number()
 new_cart_generator()
+document.addEventListener("DOMContentLoaded", submit_checker());

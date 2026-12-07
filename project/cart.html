@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Noto+Sans+Display:ital,wght@0,100..900;1,100..900&family=Noto+Sans+TC:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&family=SN+Pro:ital,wght@0,200..900;1,200..900&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wdth,wght@0,75..100,300;1,75..100,300&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="styles/large.css">
     <link rel="stylesheet" href="styles/base.css">
@@ -31,7 +31,7 @@
                 <li class="hammenu"> &#9776; </li>
                 <li class="navitem"> <a href="index.html">Home</a></li>
                 <li class="navitem"><a href="menu.html">Menu</a></li>
-                <li class="navitem" id="cart_nav"><a href="cart.html" >Cart <p id="cart_amount"></p></a></li>
+                <li class="navitem" id="cart_nav"><a href="cart.html">Cart <p id="cart_amount"></p></a></li>
             </ul>
         </nav>
     </header>
@@ -41,36 +41,48 @@
 
         </section>
         <section id="cart-form-section">
-            <form action="thanks.html" method="post">
-                <h3>Order Details</h3>
-                <label for="name">Name:</label><br>
-                <input type="text" id="name"    name="name"><br>
-                <label for="email">Email:</label><br>
-                <input type="email" id="email" name="email"><br>
-                <label for="phone">Phone:</label><br>
-                <input type="tel" id="phone" name="phone"><br>
-                <label for="address">Address:</label><br>
-                <input type="text" id="address" name="address"><br>
-                <label for="city">City:</label><br>
-                <input type="text" id="city" name="city"><br>
-                <label for="state">State:</label><br>
-                <input type="text" id="state" name="state"><br>
-                <label for="zip">Zip Code:</label><br>
-                <input type="text" id="zip" name="zip"><br>
-                <label for="payment">Payment Method:</label><br>
-                <select id="payment">
-                    <option value="credit">Credit Card</option>
-                    <option value="debit">Debit Card</option>
-                    <option value="paypal">PayPal</option>
-              
-                </select><br>
-                <button type="submit">Place Order</button>
+            <h2>Order Details</h2>
+            <form action="review.html" method="get">
+                <fieldset>
+                    <legend>Personal Details</legend>
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" placeholder="e.g. Jane Doe" required>
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" placeholder="e.g. jane.doe@example.com" required>
+                    <label for="phone">Phone:</label>
+                    <input type="tel" id="phone" name="phone" placeholder="e.g. (555) 123-4567" required>
+                </fieldset>
+                <fieldset>
+                    <legend>Address Shipping</legend>
+                    <label for="address">Address:</label>
+                    <input type="text" id="address" name="address" placeholder="e.g. 123 Green St" required>
+                    <label for="city">City:</label>
+                    <input type="text" id="city" name="city" placeholder="e.g. Rexburg" required>
+                    <label for="state">State:</label>
+                    <input type="text" id="state" name="state" placeholder="e.g. ID" required>
+                    <label for="zip">Zip Code:</label>
+                    <input type="text" id="zip" name="zip" placeholder="e.g. 83440" required>
+                
+                   
+               
+                </fieldset>
+                <fieldset>
+                    <legend>Payment </legend>
+                    <label for="payment">Payment Method:</label>
+                    <select id="payment">
+                        <option value="credit">Credit Card</option>
+                        <option value="debit">Debit Card</option>
+                        <option value="paypal">PayPal</option>
+
+                    </select>
+                </fieldset>
+                <button type="submit" id="submit-button">Place Order</button>
 
 
             </form>
         </section>
 
-    
+
 
     </main>
 

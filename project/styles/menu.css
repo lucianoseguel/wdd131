@@ -101,3 +101,33 @@ background-color: var(--hovereffect--);
 scale: 1.1;
 }
 
+
+
+
+
+
+/**=======================================================================================================================
+ *                                                    MOBILE
+ *=======================================================================================================================**/
+
+
+ @media (max-width: 768px) {
+ 
+#menu-section{
+max-width: 90vw;
+
+}
+
+.product-card{
+    display: flex;
+    gap: 1em;
+flex-direction: column;
+overflow: hidden;
+max-width: 80vw;
+padding-bottom: 1em;
+
+}
+
+
+}
+

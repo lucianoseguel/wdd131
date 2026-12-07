@@ -8,7 +8,7 @@
 --frozen-water: #d3fff3;
 
 /* FONTS */
---primary-font--: "Noto Sans Display";
+--primary-font--:"Roboto", sans-serif;
 --secondary-font--: "Poppins", sans-serif; 
 
 }
