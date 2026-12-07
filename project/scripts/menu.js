@@ -108,6 +108,8 @@ const products = {
 
 
 let cart = []
+let cart_amount = null
+
 
 
 //------------------------- MENU RESPONSIVE
@@ -140,11 +142,15 @@ function togglemenu() {
 function getCart_items() {
 
     let cart_items = JSON.parse(localStorage.getItem("cart_list")) || []
+    let cart_q = localStorage.getItem("cart-amount") || 0
 
     cart = cart_items
 
+    cart_amount = cart_q
+
 
 }
+
 
 //Displays the whole menu in 
 function display_menu(object_list) {
@@ -156,16 +162,16 @@ function display_menu(object_list) {
 
     //Filter products based on price minimum to maximun
 
-   let new_products = Object.entries(products).map(([key, value]) => [key, value]);
+    let new_products = Object.entries(products).map(([key, value]) => [key, value]);
     list_creator(new_products, menu_section)
 
 
 
 
-      let lower_price = document.getElementById("lower-price")
+    let lower_price = document.getElementById("lower-price")
     let higher_price = document.getElementById("higher-price")
 
-  
+
     //console.log(products);
 
 
@@ -208,9 +214,9 @@ function display_menu(object_list) {
 
 function list_creator(products, container) {
     container.innerHTML = ""
-      //Creating product cards for each item list for menu
+    //Creating product cards for each item list for menu
     products.forEach(product => {
-       
+
 
         let product_card = document.createElement("div")
         product_card.classList.add("product-card")
@@ -237,6 +243,20 @@ function list_creator(products, container) {
         let button_add_cart = document.createElement("button")
         //button_add_cart.classList = "button_add_cart"
         button_add_cart.innerHTML = "Add to cart"
+        button_add_cart.classList = "button_add_cart"
+        button_add_cart.addEventListener("click", () => {
+
+          
+            cart.push(product[0])
+            cart_number()
+            localStorage.setItem("cart_list", JSON.stringify(cart))
+            console.log(cart)
+        
+
+
+
+
+        })
 
 
         product_card.appendChild(image)
@@ -257,6 +277,21 @@ function list_creator(products, container) {
 }
 
 
+/**------------------------------------------------------------------------------------------------
+ *                                         cart counter
+ *------------------------------------------------------------------------------------------------**/
+
+function cart_number() {
+    const cart_numbner_amount = document.getElementById("cart_amount")
+
+    cart_numbner_amount.textContent = cart.length
+
+
+
+
+}
+
+
 
 
 
@@ -264,3 +299,4 @@ function list_creator(products, container) {
 getCart_items()
 togglemenu()
 display_menu(products)
+cart_number()

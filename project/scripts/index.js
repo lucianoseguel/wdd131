@@ -1,3 +1,7 @@
+/**------------------------------------------------------------------------------------------------
+ *                                         VARIABLES GLOBAL
+ *------------------------------------------------------------------------------------------------**/
+
 let products = {
   "P001": {
     name: "Large Mediterranean Salad",
@@ -106,7 +110,7 @@ let products = {
   }
 };
 
-
+let cart_amount = null
 let cart = []
 
 
@@ -114,20 +118,20 @@ let cart = []
 
 function togglemenu() {
 
-    let hammenu = document.querySelector(".hammenu").addEventListener("click", () =>{
-  let header = document.querySelector("header")
+  let hammenu = document.querySelector(".hammenu").addEventListener("click", () => {
+    let header = document.querySelector("header")
 
 
-  let navitems = document.querySelectorAll(".navitem")
-  header.classList.toggle("header_toggle")
-  navitems.forEach(item => {
-    item.classList.toggle("navitem_active");
-  });
+    let navitems = document.querySelectorAll(".navitem")
+    header.classList.toggle("header_toggle")
+    navitems.forEach(item => {
+      item.classList.toggle("navitem_active");
+    });
 
 
-  console.log("deployed")
+    console.log("deployed")
 
-    })
+  })
 
 
 }
@@ -137,6 +141,10 @@ function togglemenu() {
 //------------------------- Card container creation
 
 const card_container = document.querySelector(".promos-section")
+
+/**------------------------------------------------------------------------------------------------
+ *                                         Card generator
+ *------------------------------------------------------------------------------------------------**/
 
 
 function displayCard(array, container) {
@@ -174,7 +182,11 @@ function displayCard(array, container) {
 
         cart.push(product)
 
+        cart_number()
+
         localStorage.setItem("cart_list", JSON.stringify(cart))
+        console.log(cart_amount)
+
 
       })
 
@@ -205,6 +217,10 @@ function displayCard(array, container) {
 }
 
 
+
+/**------------------------------------------------------------------------------------------------
+ *                                         GETTER LOCALSTORAGE
+ *------------------------------------------------------------------------------------------------**/
 function getCart_items() {
 
   let cart_items = JSON.parse(localStorage.getItem("cart_list")) || []
@@ -212,9 +228,24 @@ function getCart_items() {
   cart = cart_items
 
 
+
 }
 
 
+/**------------------------------------------------------------------------------------------------
+ *                                         cart counter
+ *------------------------------------------------------------------------------------------------**/
+
+function cart_number() {
+
+
+  let cart_numbner_amount = document.getElementById("cart_amount")
+  cart_numbner_amount.textContent = cart.length
+
+
+
+
+}
 
 
 
@@ -222,3 +253,6 @@ function getCart_items() {
 displayCard(products, card_container) // Execeute the function for create cards
 getCart_items()
 togglemenu()
+cart_number()
+
+//localStorage.setItem("cart_list" ,0)

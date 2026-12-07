@@ -1,0 +1,68 @@
+main{
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+#cart-items-container{
+display: flex;
+flex-direction: column;
+max-width: 40vw;
+justify-self: center;
+margin: 3em auto;
+justify-items: center;
+align-items: center;
+}
+
+#cart-items-container .ticket-item-container:nth-child(odd), #cart-items-container .ticket-item-container:nth-child(odd) * {
+background-color: var(--medium-jungle);
+color: var(--frozen-water);
+}
+
+
+.ticket-item-container{
+display: grid;
+grid-template-columns: 1fr 1fr;
+grid-template-rows: 1fr;
+max-width: min-content;
+padding: 1em;
+
+
+}
+
+.ticket-item-container img{
+    max-width: 100px;
+
+}
+
+
+.total-price{
+    display: flex;
+justify-items: center;
+margin-bottom: 1em;
+align-items: center;
+gap: 2em;
+}
+
+#reset-button{
+    display: flex;
+font-size: xx-large;
+justify-content: center;
+text-align: center;
+width: auto;
+padding: 0 30px;
+height: min-content;
+border: 0;
+color: white;
+border-radius: 20px;
+background-color: var(--mauve-shadow);
+cursor: pointer;
+transition: all 0.2s ease;
+}
+
+#reset-button:hover{
+
+background-color: var(--hovereffect--);
+scale: 1.1;
+}
+
