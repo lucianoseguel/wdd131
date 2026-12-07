@@ -101,7 +101,7 @@
         text-align: left;
     }
 
-    .process-container {
+    #process-container {
         display: flex;
         flex-direction: column;
         gap: 0;
